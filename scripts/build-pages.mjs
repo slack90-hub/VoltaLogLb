@@ -12,7 +12,7 @@ const publicFiles = [
   "sitemap.xml",
 ];
 
-const publicDirectories = ["ar", "airborne", "assets", "cogniva", "fortex", "hardware", "mic", "nexus", "voltalog"];
+const publicDirectories = ["ar", "airborne", "assets", "cogniva", "fortex", "hardware", "mic", "nexus", "pokeit", "voltalog"];
 
 const analyticsSnippet = `<!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "03087e5ae911463d8d4b906034052f7d"}'></script>
@@ -21,7 +21,7 @@ const analyticsSnippet = `<!-- Cloudflare Web Analytics -->
 async function addWebAnalytics(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     const asset = path.join(directory, entry.name);
-    if (entry.isDirectory()) {
+    if (entry.isDirectory() && asset !== path.join(outputDirectory, "pokeit")) {
       await addWebAnalytics(asset);
     } else if (entry.isFile() && entry.name.endsWith(".html")) {
       const html = await readFile(asset, "utf8");
